@@ -9,7 +9,7 @@ export function Footer() {
   const programmes = getPublishedProgrammes();
 
   return (
-    <footer className="site-footer section--navy">
+    <footer className="site-footer section--deep">
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__intro">

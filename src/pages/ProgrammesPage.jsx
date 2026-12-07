@@ -19,7 +19,7 @@ export function ProgrammesPage() {
   return (
     <div ref={pageRef}>
       {/* 8.1 Programme Introduction */}
-      <section className="section section--blue">
+      <section className="section section--base">
         <div className="container">
           <span className="eyebrow" data-hero-reveal>
             FREAK SCHOOL Programmes
@@ -27,7 +27,7 @@ export function ProgrammesPage() {
           <h1 className="display-title" style={{ marginTop: '1rem', maxWidth: '18ch' }} data-hero-reveal>
             Built for practical fluency, not passive attendance.
           </h1>
-          <p className="lead-copy" style={{ marginTop: '1.35rem', opacity: 0.92 }} data-hero-reveal>
+          <p className="lead-copy muted-on-dark" style={{ marginTop: '1.35rem' }} data-hero-reveal>
             Explore our portfolio of practical programmes for management students, first-year
             engineering students, working professionals, and aspiring entrepreneurs. Only published
             programmes are displayed; unconfirmed dates or durations are never presented as final.
@@ -36,7 +36,7 @@ export function ProgrammesPage() {
       </section>
 
       {/* 8.2 Categories & 8.3 Programme Cards */}
-      <section className="section section--ivory">
+      <section className="section section--deep">
         <div className="container">
           <div className="prog-filter-bar" role="tablist" aria-label="Filter programmes by category">
             {programmeCategories.map((cat) => (
@@ -64,7 +64,7 @@ export function ProgrammesPage() {
 
                 <div className="prog-card__body">
                   <h2 className="prog-card__title">{prog.name}</h2>
-                  <p className="muted-on-light">{prog.shortDescription}</p>
+                  <p className="muted-on-dark">{prog.shortDescription}</p>
 
                   <div className="prog-card__details">
                     {prog.audienceConfirmed && (
@@ -88,7 +88,7 @@ export function ProgrammesPage() {
                   </div>
 
                   <div className="prog-card__footer">
-                    <Link to={`/programmes/${prog.slug}`} className="btn btn--navy btn--sm">
+                    <Link to={`/programmes/${prog.slug}`} className="btn btn--cream btn--sm">
                       Explore Programme <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   </div>

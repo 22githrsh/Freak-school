@@ -21,7 +21,7 @@ export function EnquiryPage() {
 
   return (
     <div ref={pageRef}>
-      <section className="section section--navy">
+      <section className="section section--base">
         <div className="container">
           <span className="eyebrow" data-hero-reveal>
             Section 12 • Common Enquiry Form
@@ -36,14 +36,14 @@ export function EnquiryPage() {
         </div>
       </section>
 
-      <section className="section section--ivory">
+      <section className="section section--deep">
         <div className="container" style={{ maxWidth: '920px' }}>
           <div
             style={{
               padding: 'clamp(1.5rem, 3.5vw, 2.75rem)',
-              backgroundColor: 'var(--color-white)',
+              backgroundColor: 'var(--color-surface)',
               borderRadius: 'var(--radius-lg)',
-              border: '1.5px solid var(--border-dark)',
+              border: '1.5px solid var(--border-card)',
             }}
             data-reveal
           >

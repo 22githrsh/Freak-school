@@ -7,8 +7,9 @@
 .ws-card {
   padding: clamp(1.5rem, 3vw, 2.15rem);
   border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  border: 1.5px solid var(--border-dark);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid var(--border-card);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -25,7 +26,7 @@
 .ws-card__format {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--color-navy-muted);
+  color: var(--color-text-muted);
 }
 
 .ws-card__title {
@@ -41,7 +42,7 @@
   flex-direction: column;
   gap: 0.55rem;
   padding-top: 0.85rem;
-  border-top: 1px solid var(--border-dark);
+  border-top: 1px solid var(--border-subtle);
   font-size: 0.88rem;
   font-weight: 500;
 }
@@ -53,7 +54,7 @@
 }
 
 .ws-card__meta svg {
-  color: var(--color-blue);
+  color: var(--color-accent);
   flex-shrink: 0;
   margin-top: 0.2rem;
 }

@@ -6,8 +6,8 @@ export const homeContent = {
   hero: {
     eyebrow: 'New-Age Learning Platform',
     headlineTop: 'Skills they forgot',
-    headlineItalic: 'to teach you',
-    headlineBottom: 'in the classroom.',
+    headlineItalic: 'to teach you in the  ',
+    headlineBottom: 'classroom.',
     description:
       'FREAK SCHOOL bridges conventional education and real industry execution—built for bachelor’s & master’s management students, first-year engineering students, working professionals, and aspiring entrepreneurs.',
     primaryCta: {

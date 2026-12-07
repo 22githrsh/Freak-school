@@ -14,10 +14,10 @@ export function WorkshopDetailPage() {
 
   if (!workshop) {
     return (
-      <section className="section section--ivory">
+      <section className="section section--base">
         <div className="container">
           <h1 className="display-title">Workshop not found.</h1>
-          <Link to="/workshops" className="btn btn--navy" style={{ marginTop: '1.5rem' }}>
+          <Link to="/workshops" className="btn btn--cream" style={{ marginTop: '1.5rem' }}>
             Back to Upcoming Workshops
           </Link>
         </div>
@@ -30,7 +30,7 @@ export function WorkshopDetailPage() {
   return (
     <div ref={pageRef}>
       {/* 10.3 Workshop Overview */}
-      <section className="section section--blue">
+      <section className="section section--base">
         <div className="container">
           <Link to="/workshops" className="back-link" data-hero-reveal>
             <ArrowLeft size={16} aria-hidden="true" /> Upcoming Workshops
@@ -41,19 +41,19 @@ export function WorkshopDetailPage() {
           <h1 className="display-title" style={{ marginTop: '1rem', maxWidth: '22ch' }} data-hero-reveal>
             {workshop.title}
           </h1>
-          <p className="lead-copy" style={{ marginTop: '1.25rem', opacity: 0.92 }} data-hero-reveal>
+          <p className="lead-copy muted-on-dark" style={{ marginTop: '1.25rem' }} data-hero-reveal>
             {workshop.overview}
           </p>
 
           <div style={{ marginTop: '2rem' }} data-hero-reveal>
-            <Link to={regUrl} className="btn btn--ivory">
+            <Link to={regUrl} className="btn btn--primary">
               Register / Enquire for Workshop <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="section section--ivory">
+      <section className="section section--deep">
         <div className="container pd-two-col">
           <div className="pd-panel" data-reveal>
             <span className="eyebrow">What Participants Will Learn</span>
@@ -103,7 +103,7 @@ export function WorkshopDetailPage() {
               ))}
             </ul>
 
-            <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border-dark)' }}>
+            <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)' }}>
               <dl className="pd-dl">
                 <div>
                   <dt>
@@ -131,11 +131,11 @@ export function WorkshopDetailPage() {
         </div>
       </section>
 
-      <section className="section section--navy">
+      <section className="section section--accent">
         <div className="container pd-final-cta" data-reveal>
           <span className="eyebrow">10.4 • Workshop Registration</span>
           <h2 className="display-title">Ready to join this session?</h2>
-          <Link to={regUrl} className="btn btn--primary">
+          <Link to={regUrl} className="btn btn--cream">
             Proceed to Registration / Enquiry <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>

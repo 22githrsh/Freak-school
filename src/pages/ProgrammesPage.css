@@ -5,33 +5,6 @@
   margin-bottom: 2.25rem;
 }
 
-.prog-filter-pill {
-  padding: 0.58rem 1.1rem;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--border-dark-strong);
-  background: transparent;
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.prog-filter-pill:hover {
-  border-color: var(--color-blue);
-  color: var(--color-blue);
-}
-
-.prog-filter-pill--active {
-  background-color: var(--color-navy);
-  border-color: var(--color-navy);
-  color: var(--color-ivory);
-}
-
-.prog-filter-pill--active:hover {
-  color: var(--color-ivory);
-}
-
 .prog-listing-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -41,8 +14,9 @@
 .prog-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--color-white);
-  border: 1.5px solid var(--border-dark);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid var(--border-card);
   border-radius: var(--radius-lg);
   overflow: hidden;
   transition: transform 0.28s var(--ease-editorial), border-color 0.22s ease;
@@ -50,7 +24,7 @@
 
 .prog-card:hover {
   transform: translateY(-4px);
-  border-color: var(--color-blue);
+  border-color: var(--color-accent);
 }
 
 .prog-card__banner {
@@ -63,19 +37,19 @@
 }
 
 .prog-card__banner--blue {
-  background-color: var(--color-blue);
-  color: var(--color-ivory);
+  background-color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .prog-card__banner--navy {
-  background-color: var(--color-navy);
-  color: var(--color-ivory);
+  background-color: var(--color-base);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--border-card);
 }
 
 .prog-card__banner--ivory {
-  background-color: var(--color-ivory);
-  color: var(--color-navy);
-  border-bottom: 1px solid var(--border-dark);
+  background-color: var(--color-cream);
+  color: var(--color-ink-cream);
 }
 
 .prog-card__code {
@@ -96,7 +70,7 @@
   font-style: italic;
   font-size: 1.9rem;
   line-height: 1;
-  opacity: 0.6;
+  opacity: 0.65;
 }
 
 .prog-card__body {
@@ -120,7 +94,7 @@
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 0.85rem;
-  border-top: 1px solid var(--border-dark);
+  border-top: 1px solid var(--border-subtle);
   font-size: 0.875rem;
 }
 
@@ -132,7 +106,7 @@
 
 .prog-card__detail-label {
   font-weight: 700;
-  color: var(--color-blue);
+  color: var(--color-cream);
   min-width: 76px;
 }
 

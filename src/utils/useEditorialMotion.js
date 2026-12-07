@@ -22,12 +22,11 @@ export function useSectionMotion(scopeRef, { hero = false } = {}) {
         const heroTargets = scopeRef.current.querySelectorAll('[data-hero-reveal]');
         if (heroTargets.length) {
           gsap.from(heroTargets, {
-            y: 34,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.08,
+            y: 22,
+            duration: 0.55,
+            stagger: 0.06,
             ease: 'power3.out',
-            clearProps: 'transform,opacity',
+            clearProps: 'transform',
           });
         }
 

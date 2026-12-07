@@ -27,7 +27,7 @@ export function ToolkitPage() {
   return (
     <div ref={pageRef}>
       {/* 6.1 Toolkit Introduction */}
-      <section className="section section--blue">
+      <section className="section section--base">
         <div className="container">
           <div className="toolkit-hero-meta" data-hero-reveal>
             <span className="eyebrow">6.1 • FREAK Toolkit</span>
@@ -37,7 +37,7 @@ export function ToolkitPage() {
           <h1 className="display-title" style={{ marginTop: '1rem', maxWidth: '18ch' }} data-hero-reveal>
             Practical tools you can use today.
           </h1>
-          <p className="lead-copy" style={{ marginTop: '1.35rem', opacity: 0.92 }} data-hero-reveal>
+          <p className="lead-copy muted-on-dark" style={{ marginTop: '1.35rem' }} data-hero-reveal>
             Every tool in the FREAK Toolkit is completely free—built to help students explore
             career directions, practise product thinking, audit resumes, test AI workflows, assess
             skills, and build brands step by step. Browse freely below; sign up or log in with one
@@ -48,7 +48,7 @@ export function ToolkitPage() {
             <div style={{ marginTop: '1.85rem', display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }} data-hero-reveal>
               <button
                 type="button"
-                className="btn btn--ivory"
+                className="btn btn--primary"
                 onClick={() => openAuthModal({ mode: 'signup', reason: 'toolkit_page_cta' })}
               >
                 <LockOpen size={16} aria-hidden="true" /> Create Free Account
@@ -67,7 +67,7 @@ export function ToolkitPage() {
 
       {/* 6.5 Returning User Resume & Saved Activity Banner */}
       {user && (
-        <section className="section section--navy" style={{ paddingBlock: '2.25rem' }}>
+        <section className="section section--surface" style={{ paddingBlock: '2.25rem', borderBlock: '1px solid var(--border-strong)' }}>
           <div className="container toolkit-resume-bar">
             <div>
               <span className="eyebrow">Welcome back, {user.fullName}</span>
@@ -90,7 +90,7 @@ export function ToolkitPage() {
             {lastTool && (
               <Link
                 to={userProgress.lastRoute || `/toolkit/${lastTool.id}`}
-                className="btn btn--primary"
+                className="btn btn--cream"
               >
                 <History size={16} aria-hidden="true" /> Resume {lastTool.shortName}
               </Link>
@@ -100,7 +100,7 @@ export function ToolkitPage() {
       )}
 
       {/* 6.2 Tool Directory */}
-      <section className="section section--ivory">
+      <section className="section section--deep">
         <div className="container">
           <div data-reveal style={{ marginBottom: '2.25rem' }}>
             <span className="eyebrow">6.2 • Tool Directory</span>

@@ -4,7 +4,7 @@ import logoImg from '../assets/freak-logo.jpg';
  * FREAK SCHOOL Brand Mark & Lockup.
  * Uses the uploaded brand mark image alongside crisp vector/typographic lockup.
  */
-export function BrandMark({ size = 40, showWordmark = true, lightText = false }) {
+export function BrandMark({ size = 40, showWordmark = true, lightText = true }) {
   return (
     <span
       style={{
@@ -35,7 +35,7 @@ export function BrandMark({ size = 40, showWordmark = true, lightText = false })
             fontFamily: 'var(--font-display)',
             fontWeight: 700,
             letterSpacing: '-0.03em',
-            color: lightText ? 'var(--color-ivory)' : 'var(--color-navy)',
+            color: lightText ? 'var(--color-text)' : 'var(--color-ink-cream)',
           }}
         >
           <span style={{ fontSize: '1.06rem' }}>FREAK</span>

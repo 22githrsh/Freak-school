@@ -21,9 +21,9 @@
 .mentor-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--color-white);
-  color: var(--color-navy);
-  border: 1px solid var(--border-dark);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid var(--border-card);
   border-radius: var(--radius-md);
   overflow: hidden;
   transition: transform 0.28s var(--ease-editorial), border-color 0.25s ease;
@@ -31,7 +31,7 @@
 
 .mentor-card:hover {
   transform: translateY(-4px);
-  border-color: var(--color-blue);
+  border-color: var(--color-accent);
 }
 
 .mentor-card__portrait {
@@ -41,13 +41,14 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 1.15rem;
+  border-bottom: 1px solid var(--border-card);
 }
 
 .mentor-card__index {
   font-family: var(--font-display);
   font-size: 0.78rem;
   letter-spacing: 0.14em;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .mentor-card__initials {
@@ -62,7 +63,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  opacity: 0.65;
+  opacity: 0.72;
 }
 
 .mentor-card__body {
@@ -78,7 +79,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-blue);
+  color: var(--color-cream);
 }
 
 .mentor-card__name {
@@ -92,6 +93,8 @@
 .mentor-card__role {
   font-size: 0.9rem;
   font-weight: 600;
+  color: var(--color-cream);
+  opacity: 0.92;
 }
 
 .mentor-card__intro {
@@ -113,7 +116,8 @@
   font-weight: 600;
   padding: 0.26rem 0.62rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-dark);
+  border: 1px solid var(--border-strong);
+  color: var(--color-text-muted);
 }
 
 @media (min-width: 680px) {

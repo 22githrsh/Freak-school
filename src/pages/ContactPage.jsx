@@ -11,7 +11,7 @@ export function ContactPage() {
 
   return (
     <div ref={pageRef}>
-      <section className="section section--blue">
+      <section className="section section--base">
         <div className="container">
           <span className="eyebrow" data-hero-reveal>
             Contact FREAK SCHOOL
@@ -19,13 +19,13 @@ export function ContactPage() {
           <h1 className="display-title" style={{ marginTop: '1rem', maxWidth: '18ch' }} data-hero-reveal>
             Questions about programmes, workshops, or collaborations?
           </h1>
-          <p className="lead-copy" style={{ marginTop: '1.35rem', opacity: 0.92 }} data-hero-reveal>
+          <p className="lead-copy muted-on-dark" style={{ marginTop: '1.35rem' }} data-hero-reveal>
             Reach us directly or use our unified enquiry form below.
           </p>
         </div>
       </section>
 
-      <section className="section section--ivory">
+      <section className="section section--deep">
         <div className="container contact-layout">
           {/* 11.1 Contact Info, 11.3 Social Links, 11.4 Conditional Map/Location */}
           <aside className="contact-sidebar" data-reveal>
@@ -72,7 +72,7 @@ export function ContactPage() {
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn--outline-dark btn--sm"
+                    className="btn btn--outline-light btn--sm"
                   >
                     {soc.label} <ArrowUpRight size={14} aria-hidden="true" />
                   </a>

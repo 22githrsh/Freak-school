@@ -9,9 +9,9 @@
   flex-direction: column;
   padding: 1.6rem;
   border-radius: var(--radius-md);
-  background-color: var(--color-white);
-  color: var(--color-navy);
-  border: 1.5px solid var(--border-dark);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid var(--border-card);
   transition:
     transform 0.25s var(--ease-editorial),
     border-color 0.22s ease;
@@ -19,17 +19,17 @@
 
 .toolkit-tile:hover {
   transform: translateY(-4px);
-  border-color: var(--color-blue);
+  border-color: var(--color-accent);
 }
 
 .toolkit-tile--featured {
-  background-color: var(--color-blue);
-  color: var(--color-ivory);
-  border-color: var(--color-blue);
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  border-color: var(--color-accent);
 }
 
 .toolkit-tile--featured:hover {
-  border-color: var(--color-ivory);
+  border-color: var(--color-cream);
 }
 
 .toolkit-tile__head {
@@ -43,25 +43,30 @@
   width: 46px;
   height: 46px;
   border-radius: var(--radius-sm);
-  background-color: var(--color-ivory);
-  color: var(--color-blue);
+  background-color: var(--color-base);
+  color: var(--color-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-dark);
+  border: 1px solid var(--border-strong);
 }
 
 .toolkit-tile--featured .toolkit-tile__icon {
-  background-color: var(--color-navy);
-  color: var(--color-ivory);
-  border-color: rgba(255, 249, 232, 0.25);
+  background-color: var(--color-base);
+  color: var(--color-cream);
+  border-color: rgba(244, 240, 232, 0.3);
 }
 
 .toolkit-tile__num {
   font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 700;
-  opacity: 0.55;
+  color: var(--color-text-muted);
+}
+
+.toolkit-tile--featured .toolkit-tile__num {
+  color: var(--color-cream);
+  opacity: 0.85;
 }
 
 .toolkit-tile__meta {
@@ -77,7 +82,11 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.75;
+  color: var(--color-text-muted);
+}
+
+.toolkit-tile--featured .toolkit-tile__tag {
+  color: var(--color-cream);
 }
 
 .toolkit-tile__free {
@@ -87,7 +96,8 @@
   letter-spacing: 0.1em;
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius-pill);
-  border: 1px solid currentColor;
+  border: 1px solid var(--border-strong);
+  color: var(--color-cream);
 }
 
 .toolkit-tile__title {
@@ -102,14 +112,23 @@
 .toolkit-tile__desc {
   font-size: 0.95rem;
   line-height: 1.55;
-  opacity: 0.88;
+  color: var(--color-text-muted);
+}
+
+.toolkit-tile--featured .toolkit-tile__desc {
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .toolkit-tile__purpose {
   margin-top: 0.65rem;
   font-size: 0.875rem;
   line-height: 1.5;
-  opacity: 0.75;
+  color: var(--color-text-muted);
+  opacity: 0.88;
+}
+
+.toolkit-tile--featured .toolkit-tile__purpose {
+  color: var(--color-cream);
 }
 
 .toolkit-tile__footer {
@@ -120,11 +139,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  border-top: 1px solid rgba(16, 19, 34, 0.12);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .toolkit-tile--featured .toolkit-tile__footer {
-  border-top-color: rgba(255, 249, 232, 0.22);
+  border-top-color: rgba(244, 240, 232, 0.26);
 }
 
 .toolkit-tile__status {
@@ -133,7 +152,11 @@
   gap: 0.35rem;
   font-size: 0.78rem;
   font-weight: 600;
-  opacity: 0.8;
+  color: var(--color-text-muted);
+}
+
+.toolkit-tile--featured .toolkit-tile__status {
+  color: var(--color-cream);
 }
 
 @media (min-width: 680px) {

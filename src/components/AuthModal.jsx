@@ -119,13 +119,13 @@ export function AuthModal() {
       <div className="auth-dialog__panel">
         <div className="auth-dialog__header">
           <div>
-            <span className="meta-tag" style={{ color: 'var(--color-blue)', marginBottom: '0.6rem' }}>
+            <span className="meta-tag" style={{ color: 'var(--color-cream)', borderColor: 'var(--color-accent)', marginBottom: '0.6rem' }}>
               <LockOpen size={12} aria-hidden="true" /> 100% Free Account
             </span>
             <h2 id={titleId} className="auth-dialog__title">
               {targetTool ? `Unlock ${targetTool.name}` : 'Join FREAK SCHOOL'}
             </h2>
-            <p className="auth-dialog__subtitle muted-on-light">
+            <p className="auth-dialog__subtitle">
               {targetTool
                 ? 'Every FREAK Toolkit tool is free. Sign up or log in once to access all tools and automatically save your progress.'
                 : 'Create one free FREAK SCHOOL account to access the entire FREAK Toolkit and save your learning progress.'}
@@ -301,7 +301,7 @@ export function AuthModal() {
               {loginError && <span className="field-error">{loginError}</span>}
             </div>
 
-            <p className="muted-on-light" style={{ fontSize: '0.88rem' }}>
+            <p className="muted-on-dark" style={{ fontSize: '0.88rem' }}>
               Your saved activity across FREAK Brand Builder and all toolkit tools will be restored
               automatically when you log back in.
             </p>

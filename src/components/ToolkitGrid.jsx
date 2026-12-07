@@ -60,7 +60,7 @@ export function ToolkitGrid({ showPurpose = false }) {
 
               <button
                 type="button"
-                className={`btn btn--sm ${tool.featured ? 'btn--ivory' : 'btn--navy'}`}
+                className={`btn btn--sm ${tool.featured ? 'btn--cream' : 'btn--primary'}`}
                 onClick={() => launchTool(tool.id)}
               >
                 Explore Tool <ArrowUpRight size={15} aria-hidden="true" />

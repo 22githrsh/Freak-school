@@ -36,7 +36,7 @@ const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default:
 
 function RouteFallback() {
   return (
-    <div className="section section--ivory" style={{ minHeight: '60vh' }}>
+    <div className="section section--base" style={{ minHeight: '60vh' }}>
       <div className="container">
         <span className="eyebrow">Loading</span>
       </div>

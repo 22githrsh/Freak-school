@@ -34,79 +34,81 @@ export function Header() {
   }, [mobileOpen]);
 
   return (
-    <header className="site-header">
-      <div className="container site-header__inner">
-        <Link to="/" className="site-header__brand" aria-label="FREAK SCHOOL Home">
-          <BrandMark size={38} />
-        </Link>
-
-        <nav className="site-header__nav" aria-label="Main navigation">
-          {siteConfig.navLinks.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `site-header__link ${isActive ? 'site-header__link--active' : ''}`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="site-header__actions">
-          <Link
-            to="/enquiry"
-            className="site-header__enquiry"
-            onClick={() => trackCtaClick('header_enquire_click')}
-          >
-            Enquire <ArrowUpRight size={15} aria-hidden="true" />
+    <>
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <Link to="/" className="site-header__brand" aria-label="FREAK SCHOOL Home">
+            <BrandMark size={38} />
           </Link>
 
-          {user ? (
-            <div className="site-header__user-pill">
-              <Link to="/toolkit" className="site-header__user-name" title="Go to FREAK Toolkit">
-                <UserCheck size={15} aria-hidden="true" />
-                <span>{user.fullName.split(' ')[0]}</span>
-              </Link>
+          <nav className="site-header__nav" aria-label="Main navigation">
+            {siteConfig.navLinks.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `site-header__link ${isActive ? 'site-header__link--active' : ''}`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="site-header__actions">
+            <Link
+              to="/enquiry"
+              className="site-header__enquiry"
+              onClick={() => trackCtaClick('header_enquire_click')}
+            >
+              Enquire <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+
+            {user ? (
+              <div className="site-header__user-pill">
+                <Link to="/toolkit" className="site-header__user-name" title="Go to FREAK Toolkit">
+                  <UserCheck size={15} aria-hidden="true" />
+                  <span>{user.fullName.split(' ')[0]}</span>
+                </Link>
+                <button
+                  type="button"
+                  className="site-header__logout-btn"
+                  onClick={logoutUser}
+                  aria-label="Log out"
+                  title="Log out"
+                >
+                  <LogOut size={14} aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
               <button
                 type="button"
-                className="site-header__logout-btn"
-                onClick={logoutUser}
-                aria-label="Log out"
-                title="Log out"
+                className="btn btn--primary btn--sm"
+                onClick={() => {
+                  trackCtaClick('header_signup_click');
+                  openAuthModal({ mode: 'signup', reason: 'header_general' });
+                }}
               >
-                <LogOut size={14} aria-hidden="true" />
+                Sign Up
               </button>
-            </div>
-          ) : (
+            )}
+
             <button
               type="button"
-              className="btn btn--primary btn--sm"
-              onClick={() => {
-                trackCtaClick('header_signup_click');
-                openAuthModal({ mode: 'signup', reason: 'header_general' });
-              }}
+              className="site-header__burger"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMobileOpen((prev) => !prev)}
             >
-              Sign Up
+              {mobileOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
             </button>
-          )}
-
-          <button
-            type="button"
-            className="site-header__burger"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMobileOpen((prev) => !prev)}
-          >
-            {mobileOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
-          </button>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer rendered outside header so backdrop-filter does not clip fixed positioning */}
       <div
         id="mobile-nav-drawer"
         ref={mobileDrawerRef}
@@ -150,7 +152,7 @@ export function Header() {
             ) : (
               <button
                 type="button"
-                className="btn btn--ivory"
+                className="btn btn--cream"
                 style={{ width: '100%' }}
                 tabIndex={mobileOpen ? 0 : -1}
                 onClick={() => {
@@ -172,6 +174,6 @@ export function Header() {
           </div>
         </div>
       </div>
-    </header>
+    </>
   );
 }

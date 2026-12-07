@@ -15,14 +15,14 @@ export function ProgrammeDetailPage() {
 
   if (!programme) {
     return (
-      <section className="section section--ivory">
+      <section className="section section--base">
         <div className="container">
           <h1 className="display-title">Programme not found.</h1>
-          <p className="lead-copy muted-on-light" style={{ marginTop: '1rem' }}>
+          <p className="lead-copy muted-on-dark" style={{ marginTop: '1rem' }}>
             This programme may be unpublished or moved. Browse all currently published programmes
             below.
           </p>
-          <Link to="/programmes" className="btn btn--navy" style={{ marginTop: '1.5rem' }}>
+          <Link to="/programmes" className="btn btn--cream" style={{ marginTop: '1.5rem' }}>
             Back to Programmes
           </Link>
         </div>
@@ -35,7 +35,7 @@ export function ProgrammeDetailPage() {
   return (
     <div ref={pageRef}>
       {/* 9.1 Programme Overview Hero */}
-      <section className="section section--blue">
+      <section className="section section--base">
         <div className="container">
           <Link to="/programmes" className="back-link" data-hero-reveal>
             <ArrowLeft size={16} aria-hidden="true" /> All Programmes
@@ -49,14 +49,14 @@ export function ProgrammeDetailPage() {
           <h1 className="display-title" style={{ marginTop: '1rem', maxWidth: '22ch' }} data-hero-reveal>
             {programme.name}
           </h1>
-          <p className="lead-copy" style={{ marginTop: '1.25rem', opacity: 0.92 }} data-hero-reveal>
+          <p className="lead-copy muted-on-dark" style={{ marginTop: '1.25rem' }} data-hero-reveal>
             {programme.overview}
           </p>
 
           <div style={{ marginTop: '2rem' }} data-hero-reveal>
             <Link
               to={enquiryUrl}
-              className="btn btn--ivory"
+              className="btn btn--primary"
               onClick={() => trackCtaClick('programme_detail_hero_enquire', { slug: programme.slug })}
             >
               Enquire / Apply Now <ArrowRight size={16} aria-hidden="true" />
@@ -66,7 +66,7 @@ export function ProgrammeDetailPage() {
       </section>
 
       {/* 9.2 Who Should Attend & 9.3 What You'll Learn */}
-      <section className="section section--ivory">
+      <section className="section section--deep">
         <div className="container pd-two-col">
           <div className="pd-panel" data-reveal>
             <span className="eyebrow">9.2 • Who Should Attend?</span>
@@ -79,8 +79,8 @@ export function ProgrammeDetailPage() {
                 </li>
               ))}
             </ul>
-            <p className="pd-prereq">
-              <strong>Prerequisites:</strong> {programme.prerequisites}
+            <p className="pd-prereq muted-on-dark">
+              <strong style={{ color: 'var(--color-text)' }}>Prerequisites:</strong> {programme.prerequisites}
             </p>
           </div>
 
@@ -100,7 +100,7 @@ export function ProgrammeDetailPage() {
       </section>
 
       {/* 9.4 Detailed Curriculum / Modules (Accessible expandable panels) */}
-      <section className="section section--white">
+      <section className="section section--base">
         <div className="container">
           <div data-reveal style={{ marginBottom: '2rem' }}>
             <span className="eyebrow">9.4 • Detailed Curriculum</span>
@@ -120,11 +120,11 @@ export function ProgrammeDetailPage() {
                   <ChevronDown className="pd-accordion__chevron" size={20} aria-hidden="true" />
                 </summary>
                 <div className="pd-accordion__body">
-                  <p className="prose">{mod.explanation}</p>
+                  <p className="prose muted-on-dark">{mod.explanation}</p>
                   <div className="pd-accordion__meta">
                     <div>
                       <strong>Topics covered:</strong>
-                      <ul>
+                      <ul className="muted-on-dark">
                         {mod.topics.map((t) => (
                           <li key={t}>{t}</li>
                         ))}
@@ -132,7 +132,7 @@ export function ProgrammeDetailPage() {
                     </div>
                     <div>
                       <strong>Learning objective:</strong>
-                      <p>{mod.objective}</p>
+                      <p className="muted-on-dark">{mod.objective}</p>
                     </div>
                   </div>
                 </div>
@@ -143,7 +143,7 @@ export function ProgrammeDetailPage() {
       </section>
 
       {/* 9.5 Practical Projects & Assignments */}
-      <section className="section section--navy">
+      <section className="section section--deep">
         <div className="container">
           <div data-reveal style={{ marginBottom: '2rem' }}>
             <span className="eyebrow">9.5 • Practical Projects & Assignments</span>
@@ -167,7 +167,7 @@ export function ProgrammeDetailPage() {
       </section>
 
       {/* 9.6 Duration & 9.7 Learning Format */}
-      <section className="section section--ivory">
+      <section className="section section--base">
         <div className="container pd-two-col">
           <div className="pd-panel" data-reveal>
             <span className="eyebrow">
@@ -203,10 +203,10 @@ export function ProgrammeDetailPage() {
               <MonitorSmartphone size={14} aria-hidden="true" /> 9.7 • Learning Format
             </span>
             <h2 className="pd-panel__title">{programme.format}</h2>
-            <p className="muted-on-light prose">{programme.locationDetails}</p>
+            <p className="muted-on-dark prose">{programme.locationDetails}</p>
 
             {/* 9.8 Skills You'll Develop */}
-            <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-dark)' }}>
+            <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-subtle)' }}>
               <span className="eyebrow">9.8 • Skills You’ll Develop</span>
               <div className="pd-skills">
                 {programme.skills.map((skill) => (
@@ -221,7 +221,7 @@ export function ProgrammeDetailPage() {
       </section>
 
       {/* 9.9 Career Opportunities / Practical Applications & 9.10 FAQs */}
-      <section className="section section--white">
+      <section className="section section--deep">
         <div className="container pd-two-col">
           <div data-reveal>
             <span className="eyebrow">9.9 • Practical Applications</span>
@@ -236,7 +236,7 @@ export function ProgrammeDetailPage() {
                 </li>
               ))}
             </ul>
-            <p className="muted-on-light" style={{ marginTop: '1rem', fontSize: '0.88rem' }}>
+            <p className="muted-on-dark" style={{ marginTop: '1rem', fontSize: '0.88rem' }}>
               Note: FREAK SCHOOL focuses on applied capability building and does not promise
               guaranteed jobs or placements.
             </p>
@@ -255,7 +255,7 @@ export function ProgrammeDetailPage() {
                     <ChevronDown className="pd-accordion__chevron" size={18} aria-hidden="true" />
                   </summary>
                   <div className="pd-accordion__body">
-                    <p className="muted-on-light">{faq.answer}</p>
+                    <p className="muted-on-dark">{faq.answer}</p>
                   </div>
                 </details>
               ))}
@@ -265,17 +265,17 @@ export function ProgrammeDetailPage() {
       </section>
 
       {/* 9.11 Enquire / Apply Now */}
-      <section className="section section--blue">
+      <section className="section section--accent">
         <div className="container pd-final-cta" data-reveal>
           <span className="eyebrow">9.11 • Enquire / Apply Now</span>
           <h2 className="display-title">Interested in {programme.name.replace(' (Placeholder Title)', '')}?</h2>
-          <p className="lead-copy" style={{ opacity: 0.9 }}>
+          <p className="lead-copy" style={{ opacity: 0.92 }}>
             Proceed to the enquiry form—this programme will be pre-selected automatically so our
             team can share confirmed cohort updates with you.
           </p>
           <Link
             to={enquiryUrl}
-            className="btn btn--ivory"
+            className="btn btn--cream"
             onClick={() => trackCtaClick('programme_detail_bottom_enquire', { slug: programme.slug })}
           >
             Enquire / Apply for This Programme <ArrowRight size={17} aria-hidden="true" />

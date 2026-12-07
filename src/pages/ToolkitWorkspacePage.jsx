@@ -55,7 +55,7 @@ function InteractiveToolStub({ toolId }) {
         </div>
         <div className="bb-block">
           <h3>{active.title}</h3>
-          <p className="muted-on-light">{active.fitFor}</p>
+          <p className="muted-on-dark">{active.fitFor}</p>
           <strong>Relevant foundational skills:</strong>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             {active.coreSkills.map((s) => (
@@ -86,7 +86,7 @@ function InteractiveToolStub({ toolId }) {
             return (
               <div key={sc.id} className="bb-block">
                 <h3>{sc.title}</h3>
-                <p className="muted-on-light">{sc.problem}</p>
+                <p className="muted-on-dark">{sc.problem}</p>
                 <div className="bb-quiz-options">
                   {sc.options.map((opt) => (
                     <button
@@ -166,7 +166,7 @@ function InteractiveToolStub({ toolId }) {
           {aiPlaygroundTemplates.map((tpl) => (
             <div key={tpl.id} className="bb-block">
               <h3>{tpl.title}</h3>
-              <p className="muted-on-light">
+              <p className="muted-on-dark">
                 <strong>Weak prompt:</strong> “{tpl.weakPrompt}”
               </p>
               <div className="bb-challenge-brief">
@@ -245,13 +245,13 @@ export function ToolkitWorkspacePage() {
 
   if (!tool) {
     return (
-      <section className="section section--ivory">
+      <section className="section section--base">
         <div className="container">
           <h1 className="display-title">Tool not found.</h1>
-          <p className="lead-copy muted-on-light" style={{ marginTop: '1rem' }}>
+          <p className="lead-copy muted-on-dark" style={{ marginTop: '1rem' }}>
             Returning safely to the FREAK Toolkit directory without losing saved progress.
           </p>
-          <Link to="/toolkit" className="btn btn--navy" style={{ marginTop: '1.5rem' }}>
+          <Link to="/toolkit" className="btn btn--cream" style={{ marginTop: '1.5rem' }}>
             Back to FREAK Toolkit
           </Link>
         </div>
@@ -261,7 +261,7 @@ export function ToolkitWorkspacePage() {
 
   return (
     <div>
-      <section className="section section--navy" style={{ paddingBlock: 'clamp(2.5rem, 5vw, 4rem)' }}>
+      <section className="section section--base" style={{ paddingBlock: 'clamp(2.5rem, 5vw, 4rem)', borderBottom: '1px solid var(--border-card)' }}>
         <div className="container">
           <Link to="/toolkit" className="back-link">
             <ArrowLeft size={16} aria-hidden="true" /> Back to FREAK Toolkit
@@ -278,23 +278,23 @@ export function ToolkitWorkspacePage() {
         </div>
       </section>
 
-      <section className="section section--ivory">
+      <section className="section section--deep">
         <div className="container">
           {!user ? (
             <div
               style={{
                 maxWidth: '640px',
                 padding: 'clamp(1.75rem, 3vw, 2.5rem)',
-                backgroundColor: 'var(--color-white)',
+                backgroundColor: 'var(--color-surface)',
                 borderRadius: 'var(--radius-lg)',
-                border: '1.5px solid var(--border-dark)',
+                border: '1.5px solid var(--border-card)',
               }}
             >
-              <span className="meta-tag" style={{ color: 'var(--color-blue)', marginBottom: '0.85rem' }}>
+              <span className="meta-tag" style={{ color: 'var(--color-cream)', borderColor: 'var(--color-accent)', marginBottom: '0.85rem' }}>
                 <Lock size={13} aria-hidden="true" /> Free Sign-Up Required
               </span>
               <h2 className="section-title">Sign up or log in to open {tool.name}</h2>
-              <p className="muted-on-light prose" style={{ marginTop: '0.85rem' }}>
+              <p className="muted-on-dark prose" style={{ marginTop: '0.85rem' }}>
                 All FREAK Toolkit tools are free. Creating one account lets you use every tool and
                 saves your progress automatically whenever you return.
               </p>
@@ -310,7 +310,7 @@ export function ToolkitWorkspacePage() {
                 </button>
                 <button
                   type="button"
-                  className="btn btn--outline-dark"
+                  className="btn btn--outline-light"
                   onClick={() =>
                     openAuthModal({ mode: 'login', redirectToolId: tool.id, reason: 'workspace_gate' })
                   }

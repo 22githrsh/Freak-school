@@ -14,7 +14,7 @@ export function WorkshopsPage() {
   return (
     <div ref={pageRef}>
       {/* 10.1 Workshop Introduction */}
-      <section className="section section--blue">
+      <section className="section section--base">
         <div className="container">
           <span className="eyebrow" data-hero-reveal>
             FREAK SCHOOL Workshops
@@ -22,7 +22,7 @@ export function WorkshopsPage() {
           <h1 className="display-title" style={{ marginTop: '1rem', maxWidth: '18ch' }} data-hero-reveal>
             Focused sessions built around doing, not listening.
           </h1>
-          <p className="lead-copy" style={{ marginTop: '1.35rem', opacity: 0.92 }} data-hero-reveal>
+          <p className="lead-copy muted-on-dark" style={{ marginTop: '1.35rem' }} data-hero-reveal>
             Short, practical workshops exploring brand positioning, applied AI workflows, and real
             product teardowns. Only published, upcoming workshops are listed here.
           </p>
@@ -30,7 +30,7 @@ export function WorkshopsPage() {
       </section>
 
       {/* 10.2 Upcoming Workshops */}
-      <section className="section section--ivory">
+      <section className="section section--deep">
         <div className="container">
           <div data-reveal style={{ marginBottom: '2rem' }}>
             <span className="eyebrow">10.2 • Upcoming Workshops</span>
@@ -43,14 +43,14 @@ export function WorkshopsPage() {
             {upcoming.map((ws, idx) => (
               <article key={ws.id} className="ws-card" data-stagger-item>
                 <div className="ws-card__top">
-                  <span className="meta-tag" style={{ color: 'var(--color-blue)' }}>
+                  <span className="meta-tag" style={{ borderColor: 'var(--color-accent)', color: 'var(--color-cream)' }}>
                     Workshop 0{idx + 1}
                   </span>
                   <span className="ws-card__format">{ws.format}</span>
                 </div>
 
                 <h3 className="ws-card__title">{ws.title}</h3>
-                <p className="muted-on-light">{ws.shortDescription}</p>
+                <p className="muted-on-dark">{ws.shortDescription}</p>
 
                 <ul className="ws-card__meta">
                   <li>
@@ -65,7 +65,7 @@ export function WorkshopsPage() {
                 </ul>
 
                 <div className="ws-card__actions">
-                  <Link to={`/workshops/${ws.slug}`} className="btn btn--outline-dark btn--sm">
+                  <Link to={`/workshops/${ws.slug}`} className="btn btn--outline-light btn--sm">
                     View Details
                   </Link>
                   <Link

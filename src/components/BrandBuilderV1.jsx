@@ -4,6 +4,16 @@ import { brandBuilderData } from '../data/toolkit';
 import { useAuth } from '../context/AuthContext';
 import './BrandBuilderV1.css';
 
+const SNAPSHOT_LABELS = {
+  targetPerson: 'Primary Customer',
+  coreTension: 'Core Tension',
+  valuePromise: 'Core Promise',
+  proofPoint: 'Concrete Proof Point',
+  voiceTraits: 'Brand Voice Traits',
+  heroHeadline: 'Homepage Headline Draft',
+  launchAction: 'First 100 Customers Rollout',
+};
+
 const DEFAULT_STATE = {
   entryMode: null,
   selectedChallengeId: brandBuilderData.challenges[0].id,
@@ -94,7 +104,7 @@ export function BrandBuilderV1() {
         <div className="bb-header">
           <span className="eyebrow">Version 1 • Guided Learning Experience</span>
           <h2 className="section-title">Choose how you want to start</h2>
-          <p className="muted-on-light prose">
+          <p className="muted-on-dark prose">
             Work through quizzes, real/fictional case studies, and step-by-step brand exercises
             using either your own business idea or a supplied brand challenge.
           </p>
@@ -108,11 +118,11 @@ export function BrandBuilderV1() {
               className="bb-mode-card"
               onClick={() => setState((prev) => ({ ...prev, entryMode: mode.id }))}
             >
-              <span className="meta-tag" style={{ color: 'var(--color-blue)' }}>
+              <span className="meta-tag" style={{ color: 'var(--color-cream)', borderColor: 'var(--color-accent)' }}>
                 {mode.subtitle}
               </span>
               <h3>{mode.title}</h3>
-              <p className="muted-on-light">{mode.description}</p>
+              <p className="muted-on-dark">{mode.description}</p>
               <span className="btn btn--primary btn--sm" style={{ marginTop: 'auto' }}>
                 Start {mode.title}
               </span>
@@ -145,7 +155,7 @@ export function BrandBuilderV1() {
 
         <button
           type="button"
-          className="btn btn--outline-dark btn--sm"
+          className="btn btn--outline-light btn--sm"
           onClick={() => setState((prev) => ({ ...prev, entryMode: null }))}
         >
           <RotateCcw size={14} aria-hidden="true" /> Change Mode
@@ -243,7 +253,7 @@ export function BrandBuilderV1() {
               <Briefcase size={15} aria-hidden="true" /> Case Study Connection
             </span>
             <h4>{activeStage.caseStudy.title}</h4>
-            <p className="muted-on-light">{activeStage.caseStudy.scenario}</p>
+            <p className="muted-on-dark">{activeStage.caseStudy.scenario}</p>
             <p className="bb-takeaway">
               <strong>Takeaway:</strong> {activeStage.caseStudy.takeaway}
             </p>
@@ -290,7 +300,7 @@ export function BrandBuilderV1() {
               <PenTool size={15} aria-hidden="true" /> Step-by-Step Brand Work
             </span>
             <h3>Apply to your {state.entryMode === 'own-brand' ? 'idea' : 'challenge'}</h3>
-            <p className="muted-on-light" style={{ fontSize: '0.9rem' }}>
+            <p className="muted-on-dark" style={{ fontSize: '0.9rem' }}>
               Your notes save automatically to your account as you type.
             </p>
 
@@ -327,7 +337,7 @@ export function BrandBuilderV1() {
           {/* Saved Brief Snapshot */}
           <div className="bb-block">
             <span className="bb-block__label">Your Saved Brand Snapshot</span>
-            <p className="muted-on-light" style={{ fontSize: '0.88rem' }}>
+            <p className="muted-on-dark" style={{ fontSize: '0.88rem' }}>
               Completed stages: {state.completedStages.length} / {brandBuilderData.stages.length}
             </p>
             <div className="bb-snapshot-list">
@@ -335,7 +345,7 @@ export function BrandBuilderV1() {
                 .filter(([, val]) => val && val.trim())
                 .map(([key, val]) => (
                   <div key={key} className="bb-snapshot-item">
-                    <strong>{key}</strong>
+                    <strong>{SNAPSHOT_LABELS[key] || key}</strong>
                     <p>{val}</p>
                   </div>
                 ))}

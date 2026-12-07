@@ -14,8 +14,9 @@
 .contact-info-box {
   padding: 1.75rem;
   border-radius: var(--radius-md);
-  background-color: var(--color-white);
-  border: 1.5px solid var(--border-dark);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid var(--border-card);
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
@@ -35,7 +36,7 @@
 }
 
 .contact-list svg {
-  color: var(--color-blue);
+  color: var(--color-accent);
   margin-top: 0.18rem;
 }
 
@@ -43,11 +44,12 @@
   display: block;
   font-size: 0.85rem;
   font-family: var(--font-display);
+  color: var(--color-cream);
 }
 
 .contact-list span {
   font-size: 0.9rem;
-  color: var(--color-navy-muted);
+  color: var(--color-text-muted);
 }
 
 .contact-socials {
@@ -59,8 +61,9 @@
 .contact-form-panel {
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border-radius: var(--radius-lg);
-  background-color: var(--color-white);
-  border: 1.5px solid var(--border-dark);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1.5px solid var(--border-card);
 }
 
 @media (min-width: 940px) {
