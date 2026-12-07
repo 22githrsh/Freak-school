@@ -121,7 +121,7 @@ export function EnquiryForm({
         </p>
         <button
           type="button"
-          className="btn btn--outline-light btn--sm"
+          className="btn btn--outline-cream btn--sm"
           onClick={() => {
             setSubmittedRecord(null);
             setForm((prev) => ({ ...prev, message: '' }));
@@ -137,7 +137,7 @@ export function EnquiryForm({
     <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
       {contextLabel && (
         <div className="enquiry-context-banner">
-          <span className="meta-tag" style={{ color: 'var(--color-cream)', borderColor: 'var(--color-accent)' }}>
+          <span className="meta-tag" style={{ color: 'var(--color-accent)', borderColor: 'var(--color-accent)' }}>
             Pre-filled Context
           </span>
           <span>{contextLabel}</span>

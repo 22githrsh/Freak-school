@@ -8,19 +8,19 @@ import './MentorsSection.css';
 export function MentorsSection({
   eyebrow = 'Mentors',
   title = 'Learn from people who build in the real world.',
-  variant = 'base',
+  variant = 'cream',
 }) {
   const mentors = getPublishedMentors();
-  const isCream = variant === 'cream';
+  const isDark = variant === 'base' || variant === 'deep';
 
   return (
-    <section className={`section ${isCream ? 'section--cream' : 'section--base'} mentors-section`}>
+    <section className={`section ${isDark ? 'section--base' : 'section--cream'} mentors-section`}>
       <div className="container">
         <div className="mentors-section__header" data-reveal>
           <span className="eyebrow">{eyebrow}</span>
           <div className="mentors-section__heading-row">
             <h2 className="section-title">{title}</h2>
-            <p className={`prose ${isCream ? 'muted-on-cream' : 'muted-on-dark'}`}>
+            <p className={`prose ${isDark ? 'muted-on-dark' : 'muted-on-cream'}`}>
               Practitioners across brand, product, AI workflows, and career architecture. Published
               mentor profiles update centrally across the entire site.
             </p>
@@ -31,23 +31,23 @@ export function MentorsSection({
           {mentors.map((mentor, idx) => (
             <article key={mentor.id} className="mentor-card" data-stagger-item>
               <div
-                className="mentor-card__portrait"
-                style={{
-                  backgroundColor: idx % 2 === 0 ? 'var(--color-accent)' : 'var(--color-surface-deep)',
-                  color: 'var(--color-text)',
-                }}
+                className={`mentor-card__portrait ${idx % 2 === 0 ? 'mentor-card__portrait--accent' : 'mentor-card__portrait--navy'}`}
                 aria-label={`${mentor.name} portrait placeholder`}
               >
-                <span className="mentor-card__index">0{idx + 1}</span>
-                <span className="mentor-card__initials">{mentor.initials}</span>
-                <span className="mentor-card__photo-note">Photo Slot Ready</span>
+                <div className="mentor-card__portrait-top">
+                  <span className="mentor-card__index">0{idx + 1}</span>
+                  <span className="mentor-card__photo-note">Photo Ready</span>
+                </div>
+                <div className="mentor-card__portrait-bottom">
+                  <span className="mentor-card__initials">{mentor.initials}</span>
+                </div>
               </div>
 
               <div className="mentor-card__body">
                 <span className="mentor-card__exp">{mentor.experience}</span>
                 <h3 className="mentor-card__name">{mentor.name}</h3>
                 <p className="mentor-card__role">{mentor.designation}</p>
-                <p className="mentor-card__intro muted-on-dark">{mentor.shortIntro}</p>
+                <p className="mentor-card__intro">{mentor.shortIntro}</p>
 
                 <ul className="mentor-card__tags" aria-label="Areas of expertise">
                   {mentor.expertise.map((skill) => (

@@ -1,57 +1,62 @@
 :root {
-  /* Exact User-Provided FREAK SCHOOL Palette */
-  --color-base: #0c0a3e;        /* Primary (Base) - Royal Blue */
-  --color-cream: #f4f0e8;       /* Secondary (Surface / Light) - Warm Cream */
-  --color-accent: #0060ff;      /* Accent / Brand */
-  --color-accent-hover: #1e74ff;
-  --color-accent-soft: rgba(0, 96, 255, 0.14);
-  --color-text: #ffffff;        /* Primary Text */
-  --color-text-muted: #a7b0c4;  /* Secondary Text */
-  --color-surface: #1b184f;     /* Card / Border Surface */
+  /* Core Palette: Balanced Cream, White, Royal Navy & Electric Blue */
+  --color-base: #0c0a3e;        /* Deep Royal Blue */
+  --color-surface: #1b184f;     /* Elevated Royal Surface / Border */
   --color-surface-deep: #08062b;
 
-  /* Ink on Warm Cream Surface */
-  --color-ink-cream: #0c0a3e;
-  --color-ink-cream-muted: #46476d;
+  --color-cream: #f4f0e8;       /* Warm Cream Editorial Canvas */
+  --color-cream-soft: #faf7f0;
+  --color-white: #ffffff;       /* Clean Pure White Surface */
 
-  /* Structural Hairlines */
-  --border-subtle: rgba(167, 176, 196, 0.18);
-  --border-strong: rgba(167, 176, 196, 0.34);
+  --color-accent: #0060ff;      /* Electric Brand Blue */
+  --color-accent-hover: #004fd4;
+  --color-accent-soft: rgba(0, 96, 255, 0.08);
+  --color-accent-soft-dark: rgba(0, 96, 255, 0.16);
+
+  /* Typography Colors */
+  --color-text: #ffffff;        /* Primary Text on Dark */
+  --color-text-muted: #a7b0c4;  /* Secondary Text on Dark */
+  --color-ink: #0c0a3e;         /* Primary Text on Cream / White */
+  --color-ink-muted: #4b4f71;   /* Secondary Text on Cream / White */
+
+  /* Hairlines & Borders */
+  --border-subtle: rgba(167, 176, 196, 0.2);
+  --border-strong: rgba(167, 176, 196, 0.36);
   --border-card: #1b184f;
-  --border-cream: rgba(12, 10, 62, 0.18);
-  --border-cream-strong: rgba(12, 10, 62, 0.34);
+  --border-light: rgba(12, 10, 62, 0.13);
+  --border-light-strong: rgba(12, 10, 62, 0.28);
 
   /* Status */
-  --color-error: #ff6b7a;
-  --color-error-on-cream: #b81d2c;
-  --color-success: #2dd488;
-  --color-success-on-cream: #0c6e43;
+  --color-error: #d93848;
+  --color-success: #0d8a52;
 
-  /* Existing Typography (Preserved per brief, refined scale) */
+  /* Preserved Typography Families */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
 
   /* Refined Editorial Type Scale */
-  --text-hero: clamp(3rem, 7.2vw, 6.85rem);
-  --text-display: clamp(2.15rem, 4.5vw, 4.25rem);
-  --text-h2: clamp(1.75rem, 3.1vw, 2.9rem);
-  --text-h3: clamp(1.25rem, 1.8vw, 1.65rem);
-  --text-lead: clamp(1.0625rem, 1.35vw, 1.26rem);
-  --text-body: 1rem;
+  --text-hero: clamp(2.65rem, 6.4vw, 5.9rem);
+  --text-display: clamp(2rem, 4.1vw, 3.85rem);
+  --text-h2: clamp(1.65rem, 2.9vw, 2.65rem);
+  --text-h3: clamp(1.2rem, 1.6vw, 1.5rem);
+  --text-lead: clamp(1.02rem, 1.25vw, 1.2rem);
+  --text-body: 0.98rem;
   --text-sm: 0.875rem;
-  --text-xs: 0.75rem;
+  --text-xs: 0.74rem;
 
   /* Spacing & Layout */
-  --container-max: 1340px;
-  --gutter: clamp(1.25rem, 4vw, 3.75rem);
-  --section-pad-y: clamp(4.75rem, 8.5vw, 8.5rem);
-  --header-height: 76px;
+  --container-max: 1320px;
+  --gutter: clamp(1.15rem, 3.8vw, 3.5rem);
+  --section-pad-y: clamp(4.25rem, 7.5vw, 7.5rem);
+  --header-height: 72px;
 
-  /* Radii & Motion */
+  /* Radii & Shadows */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
+  --shadow-card-light: 0 10px 28px rgba(12, 10, 62, 0.06);
+  --shadow-card-hover: 0 18px 40px rgba(12, 10, 62, 0.11);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -31,7 +31,7 @@ export function CommunityPage() {
   return (
     <div ref={pageRef}>
       {/* 13.1 Community Introduction */}
-      <section className="section section--base">
+      <section className="section section--cream">
         <div className="container">
           <span className="eyebrow" data-hero-reveal>
             FREAK Community
@@ -39,7 +39,7 @@ export function CommunityPage() {
           <h1 className="display-title" style={{ marginTop: '1rem', maxWidth: '18ch' }} data-hero-reveal>
             Connect with learners who build beyond the syllabus.
           </h1>
-          <p className="lead-copy muted-on-dark" style={{ marginTop: '1.35rem' }} data-hero-reveal>
+          <p className="lead-copy muted-on-light" style={{ marginTop: '1.35rem' }} data-hero-reveal>
             FREAK Community brings together management students, first-year engineering students,
             working professionals, and aspiring entrepreneurs for practical discussions, peer
             learning, and early updates on workshops and free tools.
@@ -48,12 +48,12 @@ export function CommunityPage() {
       </section>
 
       {/* 13.2 WhatsApp Community & 13.3 Social Media Community */}
-      <section className="section section--deep">
+      <section className="section section--white">
         <div className="container community-split">
           <div className="community-card community-card--primary" data-reveal>
             <span className="eyebrow">13.2 • WhatsApp Community</span>
             <h2 className="section-title">Join the FREAK WhatsApp Community</h2>
-            <p className="prose muted-on-dark">
+            <p className="prose muted-on-light">
               Get direct notifications for upcoming live workshops, practical prompts, community
               discussions, and new FREAK Toolkit releases. Links are managed centrally via site
               configuration.
@@ -66,7 +66,7 @@ export function CommunityPage() {
                 className="btn btn--primary"
                 onClick={() => trackCtaClick('community_whatsapp_join')}
               >
-                <MessageCircle size={18} aria-hidden="true" />
+                <MessageCircle size={16} aria-hidden="true" />
                 Join WhatsApp Community
               </a>
             </div>
@@ -75,7 +75,7 @@ export function CommunityPage() {
           <div className="community-card" data-reveal>
             <span className="eyebrow">13.3 • Social Media Channels</span>
             <h2 className="section-title">Follow our official channels</h2>
-            <p className="prose muted-on-dark">
+            <p className="prose muted-on-light">
               Stay connected across Instagram, LinkedIn, and YouTube for short breakdowns, tool
               walkthroughs, and session highlights.
             </p>
@@ -91,7 +91,7 @@ export function CommunityPage() {
                 >
                   <div>
                     <strong>{soc.label}</strong>
-                    <span className="muted-on-dark" style={{ display: 'block', fontSize: '0.85rem' }}>
+                    <span className="muted-on-light" style={{ display: 'block', fontSize: '0.85rem' }}>
                       {soc.handle}
                     </span>
                   </div>
@@ -104,7 +104,7 @@ export function CommunityPage() {
       </section>
 
       {/* 13.4 Future Community Updates */}
-      <section className="section section--base">
+      <section className="section section--cream">
         <div className="container">
           <div data-reveal style={{ marginBottom: '2rem' }}>
             <span className="eyebrow">13.4 • Community Roadmap</span>
@@ -116,21 +116,21 @@ export function CommunityPage() {
           <div className="future-slots" data-stagger-group>
             {FUTURE_COMMUNITY_SLOTS.filter((s) => s.published).map((slot) => (
               <article key={slot.id} className="future-slot-card" data-stagger-item>
-                <span className="meta-tag" style={{ color: 'var(--color-cream)', borderColor: 'var(--color-accent)' }}>
+                <span className="meta-tag" style={{ color: 'var(--color-accent)', borderColor: 'var(--color-accent)' }}>
                   <Sparkles size={12} aria-hidden="true" /> {slot.status}
                 </span>
                 <h3>{slot.title}</h3>
-                <p className="muted-on-dark">{slot.description}</p>
+                <p className="muted-on-light">{slot.description}</p>
               </article>
             ))}
           </div>
 
-          <div style={{ marginTop: '2.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }} data-reveal>
-            <Link to="/workshops" className="btn btn--cream">
-              <Calendar size={16} aria-hidden="true" /> View Upcoming Workshops
+          <div style={{ marginTop: '2.25rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.25rem' }} data-reveal>
+            <Link to="/workshops" className="btn btn--primary btn--sm">
+              <Calendar size={15} aria-hidden="true" /> Upcoming Workshops
             </Link>
-            <Link to="/toolkit" className="btn btn--outline-light">
-              Open Free FREAK Toolkit
+            <Link to="/toolkit" className="text-link">
+              Open Free FREAK Toolkit <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
           </div>
         </div>

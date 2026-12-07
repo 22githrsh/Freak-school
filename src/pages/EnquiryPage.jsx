@@ -21,7 +21,7 @@ export function EnquiryPage() {
 
   return (
     <div ref={pageRef}>
-      <section className="section section--base">
+      <section className="section section--cream">
         <div className="container">
           <span className="eyebrow" data-hero-reveal>
             Section 12 • Common Enquiry Form
@@ -29,21 +29,21 @@ export function EnquiryPage() {
           <h1 className="display-title" style={{ marginTop: '1rem', maxWidth: '18ch' }} data-hero-reveal>
             Tell us what you want to explore.
           </h1>
-          <p className="lead-copy muted-on-dark" style={{ marginTop: '1.25rem' }} data-hero-reveal>
+          <p className="lead-copy muted-on-light" style={{ marginTop: '1.25rem' }} data-hero-reveal>
             Share your academic or professional background and the programme or workshop you are
             interested in.
           </p>
         </div>
       </section>
 
-      <section className="section section--deep">
+      <section className="section section--white">
         <div className="container" style={{ maxWidth: '920px' }}>
           <div
             style={{
-              padding: 'clamp(1.5rem, 3.5vw, 2.75rem)',
-              backgroundColor: 'var(--color-surface)',
+              padding: 'clamp(1.5rem, 3.5vw, 2.5rem)',
+              backgroundColor: 'var(--color-cream-soft)',
               borderRadius: 'var(--radius-lg)',
-              border: '1.5px solid var(--border-card)',
+              border: '1px solid var(--border-light)',
             }}
             data-reveal
           >

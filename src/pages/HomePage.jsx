@@ -5,17 +5,43 @@ import { homeContent } from '../data/homeContent';
 import { getPublishedProgrammes } from '../data/programmes';
 import { getUpcomingWorkshops } from '../data/workshops';
 import { siteConfig, trackCtaClick } from '../data/siteConfig';
-import { useAuth } from '../context/AuthContext';
 import { useSectionMotion } from '../utils/useEditorialMotion';
 import { ToolkitGrid } from '../components/ToolkitGrid';
 import { MentorsSection } from '../components/MentorsSection';
-import { ScrollJourneyPath, JOURNEY_STAGES } from '../components/ScrollJourneyPath';
-import { JourneyMilestone } from '../components/JourneyMilestone';
+import { ScrollJourneyPath } from '../components/ScrollJourneyPath';
+import { CursorGuide } from '../components/CursorGuide';
 import './HomePage.css';
+
+function ProgrammeGraphic({ theme, code }) {
+  if (code === 'PRG-01') {
+    return (
+      <svg viewBox="0 0 120 72" fill="none" className="prog-band__svg" aria-hidden="true">
+        <circle cx="38" cy="36" r="24" stroke="currentColor" strokeWidth="1.5" opacity="0.35" />
+        <circle cx="64" cy="36" r="24" stroke="currentColor" strokeWidth="1.5" opacity="0.7" />
+        <circle cx="51" cy="36" r="5" fill="#0060FF" />
+      </svg>
+    );
+  }
+  if (code === 'PRG-02') {
+    return (
+      <svg viewBox="0 0 120 72" fill="none" className="prog-band__svg" aria-hidden="true">
+        <rect x="14" y="14" width="38" height="44" rx="5" stroke="currentColor" strokeWidth="1.5" opacity="0.55" />
+        <rect x="66" y="14" width="40" height="20" rx="5" stroke="currentColor" strokeWidth="1.5" opacity="0.85" />
+        <path d="M52 36 H66" stroke="#0060FF" strokeWidth="2" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 120 72" fill="none" className="prog-band__svg" aria-hidden="true">
+      <path d="M16 54 L44 30 L68 42 L104 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="104" cy="16" r="5" fill={theme === 'blue' ? '#FFFFFF' : '#0060FF'} />
+    </svg>
+  );
+}
 
 export function HomePage() {
   const pageRef = useRef(null);
-  const { user, openAuthModal } = useAuth();
+  const heroRef = useRef(null);
   useSectionMotion(pageRef, { hero: true });
 
   const featuredProgrammes = getPublishedProgrammes().filter((p) => p.featuredOnHome);
@@ -23,55 +49,74 @@ export function HomePage() {
   const { hero, whyFreakSchool, howWeTeach, communityPreview, finalAction } = homeContent;
 
   return (
-    <div ref={pageRef} className="home-page home-journey-root">
-      {/* 4.2 HERO / FIRST SCREEN — Milestone 01: Beginner */}
-      <section className="hero section--base">
+    <div ref={pageRef} className="home-page">
+      {/* 4.2 HERO / FIRST SCREEN — Warm Cream Editorial Canvas + Collaborative Hover Cursor */}
+      <section ref={heroRef} className="hero section--cream">
+        <CursorGuide containerRef={heroRef} />
+
         <div className="container hero__container">
           <div className="hero__meta-bar" data-hero-reveal>
             <span className="eyebrow">{hero.eyebrow}</span>
-            <span className="hero__meta-tag">Practical Industry Skills • Beyond Classrooms</span>
-          </div>
-
-          <div className="milestone-row">
-            <JourneyMilestone
-              id="01"
-              stage={JOURNEY_STAGES[0].stage}
-              detail={JOURNEY_STAGES[0].detail}
-              align="left"
-            />
-          </div>
-
-          <div className="hero__grid">
-            <div className="hero__copy">
-              <h1 className="hero__title" data-hero-reveal>
-                <span>{hero.headlineTop}</span>
-                <span className="editorial-italic hero__title-italic"> {hero.headlineItalic}</span>
-                <br />
-                <span>{hero.headlineBottom}</span>
-              </h1>
-
-              <p className="hero__desc" data-hero-reveal>
-                {hero.description}
-              </p>
-
-              <div className="hero__ctas" data-hero-reveal>
-                <Link
-                  to={hero.primaryCta.to}
-                  className="btn btn--primary"
-                  onClick={() => trackCtaClick('hero_primary_programmes')}
-                >
-                  {hero.primaryCta.label} <ArrowRight size={17} aria-hidden="true" />
-                </Link>
-                <Link
-                  to={hero.secondaryCta.to}
-                  className="btn btn--outline-light"
-                  onClick={() => trackCtaClick('hero_secondary_toolkit')}
-                >
-                  {hero.secondaryCta.label} <ArrowUpRight size={17} aria-hidden="true" />
-                </Link>
-              </div>
+            <div className="hero__audience-pills" aria-label="Primary audiences">
+              {hero.audiences.map((aud) => (
+                <span key={aud} className="hero__audience-pill">
+                  {aud}
+                </span>
+              ))}
             </div>
+          </div>
 
+          <div className="hero__center">
+            <h1 className="hero__title" data-hero-reveal>
+              <span
+                className="hero__cursor-word"
+                tabIndex={0}
+                data-cursor-target="skills"
+                data-cursor-label="Core Skills"
+              >
+                Skills
+              </span>{' '}
+              <span>they forgot</span>
+              <br />
+              <span
+                className="editorial-italic hero__title-italic hero__cursor-word"
+                tabIndex={0}
+                data-cursor-target="teach"
+                data-cursor-label="Applied Learning"
+              >
+                {hero.headlineItalic}
+              </span>{' '}
+              <span>in the</span>{' '}
+              <span
+                className="hero__cursor-word"
+                tabIndex={0}
+                data-cursor-target="classroom"
+                data-cursor-label="Beyond Theory"
+              >
+                {hero.headlineBottom}
+              </span>
+            </h1>
+
+            <p className="hero__desc" data-hero-reveal>
+              {hero.description}
+            </p>
+
+            <div className="hero__ctas" data-hero-reveal>
+              <Link
+                to={hero.primaryCta.to}
+                className="btn btn--primary"
+                onClick={() => trackCtaClick('hero_primary_programmes')}
+              >
+                {hero.primaryCta.label} <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <Link
+                to={hero.secondaryCta.to}
+                className="btn btn--outline-cream"
+                onClick={() => trackCtaClick('hero_secondary_toolkit')}
+              >
+                {hero.secondaryCta.label} <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -86,31 +131,23 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Scroll-Driven Career Growth Storytelling Section */}
       <ScrollJourneyPath />
 
-      {/* 4.3 WHY FREAK SCHOOL? — Milestone 02: Learning */}
-      <section className="section section--cream why-section">
+      {/* 4.3 WHY FREAK SCHOOL? — Clean White Editorial Section */}
+      <section className="section section--white why-section">
         <div className="container">
-          <div className="milestone-row milestone-row--right">
-            <JourneyMilestone
-              id="02"
-              stage={JOURNEY_STAGES[1].stage}
-              detail={JOURNEY_STAGES[1].detail}
-              align="right"
-            />
-          </div>
-
           <div className="why-section__split">
             <div className="why-section__lead" data-reveal>
               <span className="eyebrow">{whyFreakSchool.eyebrow}</span>
               <h2 className="display-title why-section__title">{whyFreakSchool.title}</h2>
-              <p className="lead-copy muted-on-cream">{whyFreakSchool.lead}</p>
+              <p className="lead-copy muted-on-light">{whyFreakSchool.lead}</p>
               <Link
                 to="/about"
-                className="btn btn--primary"
+                className="text-link"
                 onClick={() => trackCtaClick('home_why_about_click')}
               >
-                {whyFreakSchool.aboutLinkLabel} <ArrowRight size={16} aria-hidden="true" />
+                {whyFreakSchool.aboutLinkLabel} <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
 
@@ -120,7 +157,7 @@ export function HomePage() {
                   <span className="why-pillar__num">{pillar.index}</span>
                   <div>
                     <h3 className="why-pillar__title">{pillar.title}</h3>
-                    <p className="muted-on-cream">{pillar.body}</p>
+                    <p className="muted-on-light">{pillar.body}</p>
                   </div>
                 </article>
               ))}
@@ -136,7 +173,7 @@ export function HomePage() {
             {whyFreakSchool.comparison.map((row) => (
               <div key={row.dimension} className="comparison-strip__row">
                 <strong className="comparison-strip__dim">{row.dimension}</strong>
-                <span className="muted-on-cream">{row.conventional}</span>
+                <span className="muted-on-light">{row.conventional}</span>
                 <span className="comparison-strip__freak">{row.freak}</span>
               </div>
             ))}
@@ -144,16 +181,16 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.4 EXPLORE OUR PROGRAMMES */}
-      <section className="section section--base programmes-preview">
+      {/* 4.4 EXPLORE OUR PROGRAMMES — Warm Cream Canvas with Varied Cards */}
+      <section className="section section--cream programmes-preview">
         <div className="container">
           <div className="section-head" data-reveal>
             <div>
               <span className="eyebrow">02 / Explore Our Programmes</span>
               <h2 className="section-title">Structured programmes built around real deliverables.</h2>
             </div>
-            <Link to="/programmes" className="btn btn--outline-light">
-              View All Programmes <ArrowUpRight size={16} aria-hidden="true" />
+            <Link to="/programmes" className="text-link">
+              View All Programmes <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
@@ -165,9 +202,12 @@ export function HomePage() {
                 data-stagger-item
               >
                 <div className="prog-band__visual">
-                  <span className="prog-band__code">{prog.code}</span>
+                  <div className="prog-band__top-meta">
+                    <span className="prog-band__code">{prog.code}</span>
+                    <span className="prog-band__big-num">0{index + 1}</span>
+                  </div>
+                  <ProgrammeGraphic theme={prog.visualTheme} code={prog.code} />
                   <span className="prog-band__category">{prog.category}</span>
-                  <span className="prog-band__big-num">0{index + 1}</span>
                 </div>
 
                 <div className="prog-band__content">
@@ -186,10 +226,10 @@ export function HomePage() {
                 <div className="prog-band__action">
                   <Link
                     to={`/programmes/${prog.slug}`}
-                    className={`btn ${prog.visualTheme === 'ivory' ? 'btn--primary' : 'btn--cream'}`}
+                    className={`btn btn--sm ${prog.visualTheme === 'ivory' ? 'btn--primary' : 'btn--cream'}`}
                     onClick={() => trackCtaClick('home_explore_programme', { slug: prog.slug })}
                   >
-                    Explore Programme <ArrowRight size={16} aria-hidden="true" />
+                    Explore Programme <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -198,18 +238,9 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.5 HOW WE TEACH — Milestone 03: Building */}
-      <section className="section section--deep teach-section">
+      {/* 4.5 HOW WE TEACH — Deep Royal Blue Contrast Section */}
+      <section className="section section--base teach-section">
         <div className="container">
-          <div className="milestone-row">
-            <JourneyMilestone
-              id="03"
-              stage={JOURNEY_STAGES[2].stage}
-              detail={JOURNEY_STAGES[2].detail}
-              align="left"
-            />
-          </div>
-
           <div className="section-head" data-reveal>
             <div>
               <span className="eyebrow">{howWeTeach.eyebrow}</span>
@@ -218,14 +249,9 @@ export function HomePage() {
                 {howWeTeach.lead}
               </p>
             </div>
-            <div className="teach-section__links">
-              <Link to="/about" className="btn btn--outline-light btn--sm">
-                Learning Philosophy
-              </Link>
-              <Link to="/programmes" className="btn btn--primary btn--sm">
-                See Programmes
-              </Link>
-            </div>
+            <Link to="/about" className="text-link" style={{ color: 'var(--color-cream)' }}>
+              Our Learning Philosophy <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="teach-list" data-stagger-group>
@@ -240,31 +266,22 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.6 FREAK TOOLKIT PREVIEW — Milestone 04: Industry Ready */}
-      <section className="section section--base toolkit-preview">
+      {/* 4.6 FREAK TOOLKIT PREVIEW — Clean White Canvas */}
+      <section className="section section--white toolkit-preview">
         <div className="container">
-          <div className="milestone-row milestone-row--right">
-            <JourneyMilestone
-              id="04"
-              stage={JOURNEY_STAGES[3].stage}
-              detail={JOURNEY_STAGES[3].detail}
-              align="right"
-            />
-          </div>
-
           <div className="section-head" data-reveal>
             <div>
               <span className="eyebrow">04 / FREAK Toolkit</span>
               <h2 className="section-title">
                 Six practical learning tools. <span className="editorial-italic">100% free.</span>
               </h2>
-              <p className="lead-copy muted-on-dark" style={{ marginTop: '0.85rem' }}>
+              <p className="lead-copy muted-on-light" style={{ marginTop: '0.75rem' }}>
                 Browse the entire toolkit freely right here. When you are ready to launch any tool,
                 a quick free sign-up or log-in unlocks every tool and saves your progress.
               </p>
             </div>
-            <Link to="/toolkit" className="btn btn--outline-light">
-              Visit Toolkit Directory <ArrowUpRight size={16} aria-hidden="true" />
+            <Link to="/toolkit" className="text-link">
+              Toolkit Directory <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
@@ -272,32 +289,23 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.7 MEET OUR MENTORS */}
+      {/* 4.7 MEET OUR MENTORS — Warm Cream Canvas */}
       <MentorsSection
         eyebrow="05 / Meet Our Mentors"
         title="Guided by practitioners who work on real business problems."
-        variant="base"
+        variant="cream"
       />
 
-      {/* 4.8 UPCOMING WORKSHOPS — Milestone 05: First Placement */}
-      <section className="section section--cream workshops-preview">
+      {/* 4.8 UPCOMING WORKSHOPS — Clean White Canvas */}
+      <section className="section section--white workshops-preview">
         <div className="container">
-          <div className="milestone-row">
-            <JourneyMilestone
-              id="05"
-              stage={JOURNEY_STAGES[4].stage}
-              detail={JOURNEY_STAGES[4].detail}
-              align="left"
-            />
-          </div>
-
           <div className="section-head" data-reveal>
             <div>
               <span className="eyebrow">06 / Upcoming Workshops</span>
               <h2 className="section-title">Short, intense hands-on sessions.</h2>
             </div>
-            <Link to="/workshops" className="btn btn--outline-cream">
-              All Upcoming Workshops <ArrowUpRight size={16} aria-hidden="true" />
+            <Link to="/workshops" className="text-link">
+              All Upcoming Workshops <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
 
@@ -308,7 +316,7 @@ export function HomePage() {
 
                 <div className="workshop-row__main">
                   <h3 className="workshop-row__title">{ws.title}</h3>
-                  <p className="muted-on-cream prose">{ws.shortDescription}</p>
+                  <p className="muted-on-light prose">{ws.shortDescription}</p>
                   <div className="workshop-row__meta">
                     <span>
                       <Calendar size={14} aria-hidden="true" /> {ws.dateTimeLabel}
@@ -320,17 +328,14 @@ export function HomePage() {
                 </div>
 
                 <div className="workshop-row__actions">
-                  <Link
-                    to={`/workshops/${ws.slug}`}
-                    className="btn btn--outline-cream btn--sm"
-                  >
-                    View Workshop
+                  <Link to={`/workshops/${ws.slug}`} className="text-link">
+                    Details
                   </Link>
                   <Link
-                    to={`/enquiry?workshop=${encodeURIComponent(ws.title)}`}
+                    to={`/enquiry?workshop=${encodeURIComponent(`Workshop: ${ws.title}`)}&type=${encodeURIComponent('Workshop Registration')}`}
                     className="btn btn--primary btn--sm"
                   >
-                    Register / Enquire
+                    Register
                   </Link>
                 </div>
               </article>
@@ -339,15 +344,15 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.9 JOIN FREAK COMMUNITY */}
-      <section className="section section--base community-band">
+      {/* 4.9 JOIN FREAK COMMUNITY — Gradient Royal-to-Electric Blue Accent Section */}
+      <section className="section section--accent community-band">
         <div className="container community-band__grid">
           <div data-reveal>
             <span className="eyebrow">{communityPreview.eyebrow}</span>
             <h2 className="display-title" style={{ marginTop: '0.85rem' }}>
               {communityPreview.title}
             </h2>
-            <p className="lead-copy muted-on-dark" style={{ marginTop: '1rem' }}>
+            <p className="lead-copy" style={{ marginTop: '1rem', opacity: 0.92 }}>
               {communityPreview.description}
             </p>
           </div>
@@ -366,14 +371,14 @@ export function HomePage() {
                 href={siteConfig.communityLinks.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn--primary"
+                className="btn btn--cream btn--sm"
                 onClick={() => trackCtaClick('home_whatsapp_community')}
               >
-                <MessageCircle size={17} aria-hidden="true" />
+                <MessageCircle size={15} aria-hidden="true" />
                 Join WhatsApp Community
               </a>
-              <Link to="/community" className="btn btn--outline-light">
-                Explore Community Page
+              <Link to="/community" className="text-link" style={{ color: 'var(--color-cream)' }}>
+                Explore Community <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
             </div>
 
@@ -394,79 +399,28 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4.10 FINAL ACTION SECTION — Milestone 06: Career Growth Finale */}
-      <section className="section section--deep final-cta">
-        <div className="container">
-          <div className="milestone-row milestone-row--right">
-            <JourneyMilestone
-              id="06"
-              stage={JOURNEY_STAGES[5].stage}
-              detail={JOURNEY_STAGES[5].detail}
-              align="right"
-            />
-          </div>
+      {/* 4.10 FINAL ACTION SECTION — Warm Cream Canvas, Clean 2-Button Focus */}
+      <section className="section section--cream final-cta">
+        <div className="container final-cta__inner" data-reveal>
+          <span className="eyebrow">{finalAction.eyebrow}</span>
+          <h2 className="display-title final-cta__title">{finalAction.title}</h2>
+          <p className="lead-copy muted-on-light">{finalAction.description}</p>
 
-          <div className="final-cta__layout" data-reveal>
-            <div className="final-cta__inner">
-              <span className="eyebrow">{finalAction.eyebrow}</span>
-              <h2 className="display-title final-cta__title">{finalAction.title}</h2>
-              <p className="lead-copy muted-on-dark">{finalAction.description}</p>
-
-              <div className="final-cta__buttons">
-                <Link
-                  to="/programmes"
-                  className="btn btn--cream"
-                  onClick={() => trackCtaClick('final_cta_programmes')}
-                >
-                  Explore Programmes <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/toolkit"
-                  className="btn btn--primary"
-                  onClick={() => trackCtaClick('final_cta_toolkit')}
-                >
-                  Open FREAK Toolkit <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-                {!user && (
-                  <button
-                    type="button"
-                    className="btn btn--outline-light"
-                    onClick={() => {
-                      trackCtaClick('final_cta_signup');
-                      openAuthModal({ mode: 'signup', reason: 'final_cta' });
-                    }}
-                  >
-                    Sign Up Free
-                  </button>
-                )}
-                <Link
-                  to="/enquiry"
-                  className="btn btn--outline-light"
-                  onClick={() => trackCtaClick('final_cta_enquiry')}
-                >
-                  Submit an Enquiry
-                </Link>
-              </div>
-            </div>
-
-            {/* Visual Career Progression Arc (Beginner -> Working Professional -> Career Growth) */}
-            <div className="career-arc-panel" aria-label="Learning to Career Growth progression">
-              <div className="career-arc-panel__head">
-                <span className="eyebrow">The Complete Arc</span>
-                <span className="meta-tag">Beginner → Career Growth</span>
-              </div>
-              <ol className="career-arc-steps">
-                {JOURNEY_STAGES.map((st) => (
-                  <li key={st.id} className="career-arc-step">
-                    <span className="career-arc-step__num">{st.id}</span>
-                    <div>
-                      <strong>{st.stage}</strong>
-                      <p className="muted-on-dark">{st.detail}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+          <div className="final-cta__buttons">
+            <Link
+              to="/programmes"
+              className="btn btn--primary"
+              onClick={() => trackCtaClick('final_cta_programmes')}
+            >
+              Explore Programmes <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/enquiry"
+              className="btn btn--outline-cream"
+              onClick={() => trackCtaClick('final_cta_enquiry')}
+            >
+              Submit an Enquiry
+            </Link>
           </div>
         </div>
       </section>

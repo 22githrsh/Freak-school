@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { AuthModal } from './AuthModal';
-import { CursorGuide } from './CursorGuide';
 
 export function Layout({ children }) {
   const { pathname } = useLocation();
@@ -21,7 +20,6 @@ export function Layout({ children }) {
       <main id="main-content">{children}</main>
       <Footer />
       <AuthModal />
-      <CursorGuide />
     </>
   );
 }

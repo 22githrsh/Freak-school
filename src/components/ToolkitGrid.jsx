@@ -12,6 +12,45 @@ const TOOL_ICONS = {
   'brand-builder': Sparkles,
 };
 
+function ToolPreviewVisual({ toolId }) {
+  if (toolId === 'brand-builder') {
+    return (
+      <div className="tool-visual tool-visual--brand" aria-hidden="true">
+        <span className="tool-swatch" style={{ background: '#0C0A3E' }} />
+        <span className="tool-swatch" style={{ background: '#0060FF' }} />
+        <span className="tool-swatch" style={{ background: '#F4F0E8' }} />
+        <span className="tool-visual__caption">4-Stage Guided V1</span>
+      </div>
+    );
+  }
+  if (toolId === 'ats-check') {
+    return (
+      <div className="tool-visual tool-visual--bars" aria-hidden="true">
+        <span style={{ width: '78%' }} />
+        <span style={{ width: '56%' }} />
+        <span style={{ width: '90%' }} />
+      </div>
+    );
+  }
+  if (toolId === 'product-playground') {
+    return (
+      <div className="tool-visual tool-visual--flow" aria-hidden="true">
+        <i />
+        <b />
+        <i />
+        <b />
+        <i />
+      </div>
+    );
+  }
+  return (
+    <div className="tool-visual tool-visual--chips" aria-hidden="true">
+      <span>Interactive</span>
+      <span>Self-paced</span>
+    </div>
+  );
+}
+
 /**
  * Shared FREAK Toolkit 6-Tool Grid (Sections 4.6 and 6.2).
  * Publicly viewable; clicking "Explore Tool" triggers the free sign-up/login gate if logged out.
@@ -31,8 +70,9 @@ export function ToolkitGrid({ showPurpose = false }) {
           >
             <div className="toolkit-tile__head">
               <div className="toolkit-tile__icon" aria-hidden="true">
-                <Icon size={22} />
+                <Icon size={20} />
               </div>
+              <ToolPreviewVisual toolId={tool.id} />
               <span className="toolkit-tile__num">0{idx + 1}</span>
             </div>
 
@@ -53,17 +93,17 @@ export function ToolkitGrid({ showPurpose = false }) {
                   </>
                 ) : (
                   <>
-                    <Lock size={13} aria-hidden="true" /> Free • Sign up to use
+                    <Lock size={13} aria-hidden="true" /> Sign up to use
                   </>
                 )}
               </span>
 
               <button
                 type="button"
-                className={`btn btn--sm ${tool.featured ? 'btn--cream' : 'btn--primary'}`}
+                className={`btn btn--sm ${tool.featured ? 'btn--cream' : 'btn--base'}`}
                 onClick={() => launchTool(tool.id)}
               >
-                Explore Tool <ArrowUpRight size={15} aria-hidden="true" />
+                Explore Tool <ArrowUpRight size={14} aria-hidden="true" />
               </button>
             </div>
           </article>
